@@ -1,0 +1,16 @@
+name: Manter Supabase ativo
+
+on:
+  schedule:
+    - cron: "0 12 */3 * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Acessar o banco
+        run: |
+          curl -sS -o /dev/null -w "Resposta do Supabase: %{http_code}\n" \
+            "https://ddhiolofqqfxkhynpgte.supabase.co/rest/v1/diagnosticos?select=user_id&limit=1" \
+            -H "apikey: sb_publishable_OacroinHtlVNsW-0JKakAw_MsmZXNQ9"
